@@ -1,29 +1,31 @@
 The template engine allows you to process templates of the form:
 
-(({
-import Templator from '../../templator/';
+```jsx
+import Templator from '../../templator/index';
 
-const List = () => {
-   const temp = `
-       <ul>
-           <% if(this.items) {%>
-               <% for (key in this.items) { %>
-                   <li>
-                       <% this.items[key].text %>
-                   </li>
-               <% } %>
-           <% } %>
-       </ul>      
-   `;
+const List = (props) => {
+    const temp = `
+        <ul>
+            <% if(this.items) {%>
+                <% for (key in this.items) { %>
+                    <li>
+                        <% this.items[key].text %>
+                    </li>
+                <% } %>
+            <% } %>
+        </ul>      
+    `;
 
-   return new Templator(temp).compile(props);
+    return new Templator(temp).compile(props);
 }
 
 export default List;
-}))
+
+```
 
 Templator source code:
-(({export default class Templator {
+```jsx
+export default class Templator {
   // Регулярное выражение для поиска тегов шаблонизатора вида <% %>
   private TEMPLATE_TAG: RegExp = /<%(.*?)?%>/g;
 
@@ -94,4 +96,5 @@ Templator source code:
     // Генерируем реальную JS функцию из строки templateFunc, приправив ее пропсами
     return new Function(templateFunc).apply(props);
   };
-}}))
+}
+```
