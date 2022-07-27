@@ -3,9 +3,7 @@ The template engine allows you to process templates of the form:
 ```jsx
 import Templator from '../../templator/index';
 
-const props = {...};
-
-const List = () => {
+const List = (props) => {
     const temp = `
         <ul>
             <% if(this.items) { %>
