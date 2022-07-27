@@ -52,7 +52,7 @@ export default class Templator {
     // Объявляем переменную templateFunc.
     // Она представляет собой строку с JS синтаксисом,
     // который будем дополнять построчно при обходе шаблона
-    // Каждую новую строку пишем в массив templateFuncRows
+    // Каждую новую строку пишем в массив htmlRows
 
     let templateFunc: string = 'let htmlRows=[]; ';
 
