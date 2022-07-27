@@ -1,6 +1,7 @@
 The template engine allows you to process templates of the form:
 
-`import Templator from '../../templator/';
+(({
+import Templator from '../../templator/';
 
 const List = () => {
    const temp = `
@@ -18,10 +19,11 @@ const List = () => {
    return new Templator(temp).compile(props);
 }
 
-export default List;`
+export default List;
+}))
 
 Templator source code:
-`export default class Templator {
+(({export default class Templator {
   // Регулярное выражение для поиска тегов шаблонизатора вида <% %>
   private TEMPLATE_TAG: RegExp = /<%(.*?)?%>/g;
 
@@ -92,4 +94,4 @@ Templator source code:
     // Генерируем реальную JS функцию из строки templateFunc, приправив ее пропсами
     return new Function(templateFunc).apply(props);
   };
-}`
+}}))
