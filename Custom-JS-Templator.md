@@ -54,7 +54,7 @@ export default class Templator {
     // который будем дополнять построчно при обходе шаблона
     // Каждую новую строку пишем в массив templateFuncRows
 
-    let templateFunc: string = 'let templateFuncRows=[]; ';
+    let templateFunc: string = 'let htmlRows=[]; ';
 
     let rowStartPoint: number = 0;
     let match: RegExpExecArray | null;
@@ -64,11 +64,11 @@ export default class Templator {
         if (row.match(this.TEMPLATE_TAG_JS_CONTENT)) {
           templateFunc += `${row.trim()}`;
         } else {
-          templateFunc += `templateFuncRows.push(${row.trim()});`;
+          templateFunc += `htmlRows.push(${row.trim()});`;
         }
       } else if (row !== '') {
         if (row.replace(/"/g, '\\\\"').trim()) {
-          templateFunc += `templateFuncRows.push("${row.replace(/\r?\n/g, '').replace(/"/g, '\\"')}");`;
+          templateFunc += `htmlRows.push("${row.replace(/\r?\n/g, '').replace(/"/g, '\\"')}");`;
         }
       } else {
         templateFunc += '';
@@ -90,8 +90,8 @@ export default class Templator {
 
     addRow(tmpl.substr(rowStartPoint, tmpl.length - rowStartPoint), false);
 
-    // Конвертируем массив строк templateFuncRows в единую JS строку
-    templateFunc += 'return templateFuncRows.join("");';
+    // Конвертируем массив строк htmlRows в единую JS строку
+    templateFunc += 'return htmlRows.join("");';
 
     // Генерируем реальную JS функцию из строки templateFunc, приправив ее пропсами
     return new Function(templateFunc).apply(props);
