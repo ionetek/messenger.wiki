@@ -3,6 +3,8 @@ The template engine allows you to process templates of the form:
 ```jsx
 import Templator from '../../templator/index';
 
+const props = {...};
+
 const List = () => {
     const temp = `
         <ul>
